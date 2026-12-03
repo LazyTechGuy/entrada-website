@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Village at Entrada — Where Paradise Is Under Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=Fredoka:wght@400;600;700&family=Pacifico&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --flamingo:#ff4f9a;
+    --teal:#00c2c7;
+    --deep:#0b3b5c;
+    --sun:#ffd23f;
+    --orange:#ff8c1a;
+    --lime:#9be15d;
+    --purple:#7b2ff7;
+    --red:#ff3b3b;
+    --cream:#fff8e7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Fredoka',system-ui,sans-serif;
+    background:var(--cream);
+    color:var(--deep);
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Bungee',cursive;letter-spacing:.5px}
+  a{color:inherit}
+
+  /* ---------- Floating angry emojis ---------- */
+  #grumps{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+  .grump{position:absolute;bottom:-60px;font-size:28px;animation:floatUp linear forwards;opacity:.85}
+  @keyframes floatUp{
+    to{transform:translateY(-115vh) rotate(360deg);opacity:0}
+  }
+
+  /* ---------- Ticker ---------- */
+  .ticker{
+    position:sticky;top:0;z-index:50;
+    background:repeating-linear-gradient(45deg,var(--sun) 0 20px,#111 20px 40px);
+    padding:4px 0;
+  }
+  .ticker-inner{
+    background:var(--red);color:#fff;white-space:nowrap;overflow:hidden;
+    font-family:'Bungee';font-size:15px;padding:8px 0;
+  }
+  .ticker-track{display:inline-block;animation:scroll 60s linear infinite;padding-left:100%}
+  .ticker-track span{margin-right:60px}
+  @keyframes scroll{to{transform:translateX(-100%)}}
+
+  /* ---------- Nav ---------- */
+  nav{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+    padding:14px;background:var(--deep);position:relative;z-index:5;
+  }
+  nav a{
+    text-decoration:none;color:#fff;font-weight:700;
+    padding:8px 16px;border-radius:999px;border:3px solid var(--teal);
+    transition:transform .2s, background .2s;
+  }
+  nav a:hover{background:var(--flamingo);border-color:var(--sun);transform:rotate(-4deg) scale(1.1)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;min-height:92vh;display:flex;align-items:center;justify-content:center;
+    text-align:center;color:#fff;overflow:hidden;z-index:2;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:url('assets/main.jpg') center/cover no-repeat;
+    animation:kenburns 25s ease-in-out infinite alternate;
+    filter:saturate(1.4);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(160deg,rgba(255,79,154,.55),rgba(0,194,199,.35) 50%,rgba(123,47,247,.6));
+  }
+  @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.15) translate(-2%,-2%)}}
+  .hero-content{position:relative;z-index:2;padding:30px}
+  .hero .welcome{font-family:'Pacifico';font-size:clamp(28px,5vw,52px);text-shadow:3px 3px 0 var(--deep)}
+  .hero h1{
+    font-family:'Bungee Shade';font-size:clamp(42px,9vw,120px);line-height:1;
+    color:var(--sun);text-shadow:6px 6px 0 var(--flamingo),12px 12px 0 var(--deep);
+    animation:wobble 3s ease-in-out infinite;
+  }
+  @keyframes wobble{
+    0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scale(1.03)}
+  }
+  .tagline{
+    display:inline-block;margin-top:20px;background:#fff;color:var(--deep);
+    font-size:clamp(16px,2.4vw,24px);font-weight:700;padding:12px 24px;border-radius:14px;
+    box-shadow:6px 6px 0 var(--deep);transform:rotate(-1.5deg);
+  }
+  .tagline s{color:var(--red)}
+  .hero-badges{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .badge{
+    background:var(--sun);color:var(--deep);font-family:'Bungee';font-size:14px;
+    padding:10px 18px;border-radius:999px;box-shadow:4px 4px 0 var(--deep);
+    animation:bob 2s ease-in-out infinite;
+  }
+  .badge:nth-child(2){background:var(--lime);animation-delay:.3s}
+  .badge:nth-child(3){background:var(--flamingo);color:#fff;animation-delay:.6s}
+  @keyframes bob{50%{transform:translateY(-10px)}}
+
+  .stamp{
+    position:absolute;z-index:3;right:5%;top:12%;
+    font-family:'Bungee';color:var(--red);border:6px solid var(--red);
+    padding:10px 18px;font-size:clamp(16px,2.4vw,28px);transform:rotate(18deg);
+    background:rgba(255,255,255,.85);border-radius:8px;
+    animation:stampIn 1s 1s cubic-bezier(.2,2,.4,1) both;
+  }
+  @keyframes stampIn{from{transform:rotate(18deg) scale(4);opacity:0}to{transform:rotate(18deg) scale(1);opacity:1}}
+
+  /* ---------- Sections ---------- */
+  section{position:relative;z-index:2;padding:80px 20px}
+  .wrap{max-width:1200px;margin:0 auto}
+  .section-title{
+    text-align:center;font-size:clamp(30px,5vw,56px);margin-bottom:10px;
+  }
+  .section-sub{text-align:center;font-size:20px;margin-bottom:40px;opacity:.85}
+  .wavy{
+    background:linear-gradient(90deg,var(--flamingo),var(--orange),var(--sun),var(--lime),var(--teal),var(--purple),var(--flamingo));
+    background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:rainbow 6s linear infinite;
+  }
+  @keyframes rainbow{to{background-position:300% 0}}
+
+  .reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.show{opacity:1;transform:none}
+
+  /* ---------- Stats ---------- */
+  #amenities{background:linear-gradient(180deg,var(--teal),#00a3b5)}
+  #amenities .section-title,#amenities .section-sub{color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+  .stat{
+    background:#fff;border-radius:24px;padding:26px 20px;text-align:center;
+    box-shadow:8px 8px 0 var(--deep);transition:transform .3s;
+  }
+  .stat:hover{transform:rotate(-3deg) scale(1.05)}
+  .stat .emoji{font-size:48px;display:block;animation:spin 6s linear infinite}
+  .stat:nth-child(even) .emoji{animation-direction:reverse}
+  @keyframes spin{0%,80%{transform:rotate(0)}90%{transform:rotate(20deg)}100%{transform:rotate(0)}}
+  .stat .num{font-family:'Bungee';font-size:54px;color:var(--flamingo);line-height:1.1}
+  .stat .label{font-weight:700;font-size:20px}
+  .stat .gripe{
+    margin-top:12px;font-size:15px;background:var(--cream);border-radius:12px;padding:10px;
+    font-style:italic;border-left:5px solid var(--orange);text-align:left;
+  }
+
+  /* ---------- Gallery ---------- */
+  #gallery{background:var(--sun)}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+  .polaroid{
+    background:#fff;padding:14px 14px 18px;box-shadow:0 12px 30px rgba(0,0,0,.25);
+    transform:rotate(var(--r,-2deg));transition:transform .35s;cursor:pointer;
+  }
+  .polaroid:hover{transform:rotate(0) scale(1.06);z-index:4;position:relative}
+  .polaroid .img{height:230px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+  .polaroid .img::after{
+    content:attr(data-sticker);position:absolute;top:12px;left:-40px;width:180px;text-align:center;
+    background:var(--red);color:#fff;font-family:'Bungee';font-size:12px;padding:4px;transform:rotate(-35deg);
+  }
+  .polaroid p{font-family:'Permanent Marker';font-size:18px;margin-top:12px;line-height:1.3}
+
+  /* ---------- Gate ---------- */
+  #gates{background:var(--deep);color:#fff}
+  .gate-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+  @media(max-width:850px){.gate-grid{grid-template-columns:1fr}}
+  .gate-scene{
+    position:relative;height:340px;border-radius:24px;overflow:hidden;
+    background:linear-gradient(#7fd8ff 0 60%,#555 60% 100%);border:6px solid var(--sun);
+  }
+  .gate-sign{
+    position:absolute;left:50%;top:20px;transform:translateX(-50%);width:62%;
+    border:5px solid #fff;border-radius:6px;
+  }
+  .gate-post{position:absolute;bottom:40%;width:26px;height:120px;background:#ddd;border:3px solid #333;border-radius:4px}
+  .gate-post.l{left:10%}.gate-post.r{right:10%}
+  .gate-arm{
+    position:absolute;bottom:calc(40% + 90px);left:calc(10% + 22px);width:78%;height:16px;
+    background:repeating-linear-gradient(90deg,var(--red) 0 30px,#fff 30px 60px);
+    border:2px solid #333;border-radius:8px;transform-origin:left center;
+    transition:transform 1s cubic-bezier(.5,-0.5,.5,1.5);
+  }
+  .gate-arm.open{transform:rotate(-75deg)}
+  .gate-arm.broken{animation:broken 1.6s ease-in-out forwards}
+  @keyframes broken{
+    0%{transform:rotate(0)}
+    20%{transform:rotate(-30deg)}
+    30%{transform:rotate(-10deg)}
+    45%{transform:rotate(-45deg)}
+    55%{transform:rotate(-40deg)}
+    70%{transform:rotate(15deg)}
+    100%{transform:rotate(88deg) translateY(-10px)}
+  }
+  .gate-arm.flail{animation:flail .25s linear infinite}
+  @keyframes flail{0%{transform:rotate(-60deg)}50%{transform:rotate(5deg)}100%{transform:rotate(-60deg)}}
+  .car{
+    position:absolute;bottom:12%;left:-140px;font-size:70px;transform:scaleX(-1);
+    transition:left 1.4s ease-in;
+  }
+  .car.go{left:110%}
+  .car.stuck{left:2%;animation:honk .2s infinite}
+  @keyframes honk{50%{transform:scaleX(-1) translateY(-4px)}}
+  .honk-bubble{
+    position:absolute;bottom:38%;left:6%;background:#fff;color:var(--red);font-family:'Bungee';
+    padding:6px 12px;border-radius:12px;opacity:0;transition:opacity .2s;
+  }
+  .honk-bubble.on{opacity:1;animation:shake .3s infinite}
+  @keyframes shake{25%{transform:translateX(-3px) rotate(-3deg)}75%{transform:translateX(3px) rotate(3deg)}}
+  .gate-status{
+    font-family:'Bungee';font-size:22px;margin:20px 0;padding:14px;border-radius:14px;text-align:center;
+    background:#111;border:3px solid var(--red);color:var(--red);
+  }
+  .gate-status.ok{color:var(--lime);border-color:var(--lime)}
+  .btn{
+    font-family:'Bungee';font-size:18px;border:none;cursor:pointer;
+    background:var(--flamingo);color:#fff;padding:16px 28px;border-radius:999px;
+    box-shadow:5px 5px 0 var(--sun);transition:transform .15s,box-shadow .15s;
+  }
+  .btn:hover{transform:translate(-2px,-2px) rotate(-2deg);box-shadow:8px 8px 0 var(--sun)}
+  .btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--sun)}
+  .counter-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+  .counter{
+    flex:1;min-width:150px;background:rgba(255,255,255,.08);border:2px dashed var(--sun);
+    border-radius:16px;padding:14px;text-align:center;
+  }
+  .counter b{display:block;font-family:'Bungee';font-size:38px;color:var(--sun)}
+
+  /* ---------- Internet ---------- */
+  #internet{background:linear-gradient(135deg,var(--purple),var(--flamingo))}
+  #internet .section-title,#internet .section-sub{color:#fff}
+  .speedtest{
+    max-width:760px;margin:0 auto;background:#111;color:#0f0;border-radius:20px;padding:30px;
+    font-family:'Courier New',monospace;box-shadow:0 0 0 6px var(--sun),12px 12px 0 6px var(--deep);
+  }
+  .speedtest h3{color:var(--sun);font-family:'Bungee';margin-bottom:14px}
+  .gauge{position:relative;width:260px;height:140px;margin:10px auto 20px;overflow:hidden}
+  .gauge-bg{
+    width:260px;height:260px;border-radius:50%;
+    background:conic-gradient(from 270deg,var(--red) 0 60deg,var(--orange) 60deg 120deg,var(--lime) 120deg 180deg,transparent 180deg);
+  }
+  .gauge-cover{position:absolute;left:30px;top:30px;width:200px;height:200px;border-radius:50%;background:#111}
+  .needle{
+    position:absolute;left:128px;bottom:0;width:4px;height:115px;background:#fff;
+    transform-origin:bottom center;transform:rotate(-90deg);transition:transform .6s;
+  }
+  .speed-readout{text-align:center;font-size:42px;font-family:'Bungee';color:#fff}
+  .speed-readout small{font-size:16px;color:#aaa}
+  .bar{height:22px;background:#333;border-radius:11px;overflow:hidden;margin:16px 0}
+  .bar-fill{height:100%;width:0;background:repeating-linear-gradient(45deg,var(--lime) 0 12px,#4caf50 12px 24px);transition:width .4s}
+  .log{min-height:120px;font-size:15px;line-height:1.6;white-space:pre-wrap}
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:40px}
+  .plan{
+    background:#fff;border-radius:20px;padding:22px;text-align:center;
+    box-shadow:6px 6px 0 var(--deep);transition:transform .3s;
+  }
+  .plan:hover{transform:translateY(-8px) rotate(1deg)}
+  .plan h4{font-family:'Bungee';color:var(--purple);font-size:20px}
+  .plan .price{font-family:'Bungee';font-size:34px;color:var(--flamingo);margin:8px 0}
+  .plan ul{list-style:none;text-align:left;font-size:15px}
+  .plan li{padding:5px 0;border-bottom:1px dashed #ddd}
+  .plan li::before{content:"✖ ";color:var(--red);font-weight:700}
+
+  /* ---------- Board ---------- */
+  #board{background:var(--cream)}
+  .board-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+  .member{
+    background:#fff;border-radius:22px;padding:22px 18px;text-align:center;
+    border:4px solid var(--deep);box-shadow:8px 8px 0 var(--teal);position:relative;
+    transition:transform .3s;
+  }
+  .member:hover{transform:scale(1.04) rotate(var(--tilt,1deg))}
+  .avatar{
+    width:110px;height:110px;margin:0 auto 12px;border-radius:50%;font-size:62px;
+    display:flex;align-items:center;justify-content:center;border:5px solid var(--deep);
+    animation:bob 3s ease-in-out infinite;
+  }
+  .member h3{font-size:18px;color:var(--flamingo)}
+  .member .role{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:1px;opacity:.7}
+  .stars{font-size:22px;margin:8px 0;color:var(--orange)}
+  .approval{font-size:13px;font-weight:700}
+  .meter{height:12px;background:#eee;border-radius:6px;overflow:hidden;margin:6px 0 12px}
+  .meter div{height:100%;background:var(--red);width:0;transition:width 1.5s ease-out}
+  .member blockquote{
+    font-size:14px;text-align:left;background:var(--cream);padding:10px;border-radius:10px;margin-top:8px;
+    border-left:4px solid var(--flamingo);
+  }
+  .member blockquote cite{display:block;font-size:12px;margin-top:4px;opacity:.7;font-style:normal}
+  .fine{font-size:13px;text-align:center;margin-top:24px;opacity:.7}
+
+  /* ---------- Complaint wall ---------- */
+  #complaints{background:var(--lime)}
+  .wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+  .note{
+    padding:20px 18px 22px;font-family:'Permanent Marker';font-size:17px;line-height:1.35;
+    box-shadow:4px 8px 16px rgba(0,0,0,.2);position:relative;transform:rotate(var(--r));
+    transition:transform .3s;
+  }
+  .note:hover{transform:rotate(0) scale(1.08);z-index:3}
+  .note::before{
+    content:"";position:absolute;top:-12px;left:50%;width:22px;height:22px;border-radius:50%;
+    background:var(--red);transform:translateX(-50%);box-shadow:inset -3px -3px 0 rgba(0,0,0,.25);
+  }
+  .note .who{display:block;margin-top:10px;font-family:'Fredoka';font-size:13px;font-weight:700;opacity:.75}
+  .note .tag{
+    display:inline-block;font-family:'Fredoka';font-size:11px;font-weight:700;text-transform:uppercase;
+    background:rgba(0,0,0,.15);padding:2px 8px;border-radius:999px;margin-bottom:8px;
+  }
+
+  /* ---------- Generator ---------- */
+  #generator{background:var(--orange);text-align:center}
+  .gen-box{
+    max-width:800px;margin:0 auto;background:#fff;border-radius:24px;padding:36px;
+    box-shadow:10px 10px 0 var(--deep);
+  }
+  .gen-out{
+    font-size:clamp(20px,3vw,28px);font-weight:700;min-height:120px;margin:20px 0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .gen-out.pop{animation:pop .4s}
+  @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+  .filed{margin-top:16px;font-family:'Bungee';color:var(--flamingo)}
+
+  /* ---------- Lakes ---------- */
+  #lakes{background:linear-gradient(180deg,#4fc3f7,#0277bd);color:#fff;overflow:hidden}
+  .lake-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .lake{
+    background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.5);border-radius:50% 50% 45% 55%/60% 50% 50% 40%;
+    padding:28px 18px;text-align:center;backdrop-filter:blur(4px);animation:ripple 5s ease-in-out infinite;
+  }
+  .lake:nth-child(odd){animation-delay:-2s}
+  @keyframes ripple{50%{border-radius:55% 45% 50% 50%/45% 55% 45% 55%;transform:scale(1.03)}}
+  .lake b{display:block;font-family:'Bungee';font-size:18px;color:var(--sun)}
+  .lake span{font-size:15px}
+  .gator{position:absolute;bottom:20px;font-size:50px;animation:swim 18s linear infinite}
+  @keyframes swim{from{left:-80px}to{left:110%}}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:#111;color:#ddd;text-align:center;padding:50px 20px 70px;position:relative;z-index:2;
+  }
+  footer h2{color:var(--sun);font-size:28px}
+  footer p{margin-top:10px;font-size:15px}
+  .disclaimer{
+    max-width:760px;margin:24px auto 0;font-size:13px;opacity:.75;border-top:1px dashed #555;padding-top:20px;
+  }
+
+  /* ---------- Popup ---------- */
+  .violation{
+    position:fixed;bottom:20px;right:20px;z-index:100;max-width:340px;
+    background:#fff;border:5px solid var(--red);border-radius:16px;padding:18px;
+    box-shadow:8px 8px 0 var(--deep);transform:translateX(130%);transition:transform .6s cubic-bezier(.2,1.6,.4,1);
+  }
+  .violation.on{transform:translateX(0)}
+  .violation h4{font-family:'Bungee';color:var(--red);font-size:16px}
+  .violation p{font-size:15px;margin:8px 0 12px}
+  .violation button{font-family:'Bungee';background:var(--deep);color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="grumps"></div>
+
+<div class="ticker"><div class="ticker-inner"><div class="ticker-track">
+  <span>🚨 BREAKING: Main gate stuck open again — residents demand it be stuck closed instead</span>
+  <span>📶 Bulk internet down for 3rd time today; provider says "have you tried living somewhere else?"</span>
+  <span>🦩 Lawn flamingo in Phase 2 issued its 4th violation notice</span>
+  <span>🏊 Pool closed due to "vibes" — reopening TBD</span>
+  <span>🐊 Alligator in Lake 7 has filed to run for the Board</span>
+  <span>📋 Next Board meeting moved to 2:17 AM on a Tuesday for "maximum transparency"</span>
+  <span>🌳 Preserve remains protected. Residents remain unprotected from their neighbors' opinions</span>
+</div></div></div>
+
+<nav>
+  <a href="#amenities">Amenities*</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#gates">Gate Status</a>
+  <a href="#internet">"Internet"</a>
+  <a href="#board">The Board</a>
+  <a href="#complaints">Complaint Wall</a>
+  <a href="#lakes">The Lakes</a>
+  <a href="#generator">File a Grievance</a>
+</nav>
+
+<header class="hero">
+  <div class="stamp">UNDER REVIEW</div>
+  <div class="hero-content">
+    <div class="welcome">Welcome to the</div>
+    <h1>VILLAGE AT<br>ENTRADA</h1>
+    <div class="tagline">Florida's Premier <s>Paradise</s> Place to Complain™</div>
+    <div class="hero-badges">
+      <span class="badge">😤 721 Homes · 721 Opinions</span>
+      <span class="badge">🌴 Est. Satisfaction: 0%</span>
+      <span class="badge">🚧 Gate Working Since: Never</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ AMENITIES ============ -->
+<section id="amenities">
+  <div class="wrap">
+    <h2 class="section-title reveal">World-Class Amenities*</h2>
+    <p class="section-sub reveal">*World-class complaints sold separately. Actually, included free.</p>
+    <div class="stats">
+      <div class="stat reveal">
+        <span class="emoji">🏡</span>
+        <div class="num" data-count="721">0</div>
+        <div class="label">Homes</div>
+        <div class="gripe">"721 homes and not ONE of them has acceptable mailbox paint. I've checked." — Lot 412</div>
+      </div>
+      <div class="stat reveal">
+        <span class="emoji">🌊</span>
+        <div class="num" data-count="10">0</div>
+        <div class="label">Lakes</div>
+        <div class="gripe">"Ten lakes and the fountain in mine sprays at a 4° angle. It's like they WANT me to suffer."</div>
+      </div>
+      <div class="stat reveal">
+        <span class="emoji">🏊</span>
+        <div class="num" data-count="1">0</div>
+        <div class="label">Giant Pool</div>
+        <div class="gripe">"Pool is too wet. Also too blue. Also someone's grandkid looked at me."</div>
+      </div>
+      <div class="stat reveal">
+        <span class="emoji">🏋️</span>
+        <div class="num" data-count="1">0</div>
+        <div class="label">Fitness Center</div>
+        <div class="gripe">"The treadmill faces the wall. I wanted to face the OTHER wall. Board ignored my 14 emails."</div>
+      </div>
+      <div class="stat reveal">
+        <span class="emoji">🌳</span>
+        <div class="num" data-count="100">0</div>
+        <div class="label">% Surrounded by Preserves</div>
+        <div class="gripe">"The preserve has birds. Loud birds. Who approved the birds?? Was there a vote??"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery">
+  <div class="wrap">
+    <h2 class="section-title reveal">📸 Gallery of Disappointment</h2>
+    <p class="section-sub reveal">Gorgeous photos, captioned by the people who live here.</p>
+    <div class="gallery">
+      <div class="polaroid reveal" style="--r:-3deg">
+        <div class="img" data-sticker="TOO SCENIC" style="background-image:url('assets/arial1.jpg')"></div>
+        <p>"From up here you can see all 10 lakes and every single weed on every single lawn. Lot 233, I'm looking at YOU."</p>
+      </div>
+      <div class="polaroid reveal" style="--r:2deg">
+        <div class="img" data-sticker="NOT APPROVED" style="background-image:url('assets/pool1.jpeg')"></div>
+        <p>"Beautiful pool. Shame about the 47 chairs 'reserved' with a single flip-flop since 6 AM."</p>
+      </div>
+      <div class="polaroid reveal" style="--r:-1deg">
+        <div class="img" data-sticker="GATE NEARBY" style="background-image:url('assets/sign.jpeg')"></div>
+        <p>"Lovely sign. It's the only thing at the entrance that has never broken down. Give it a seat on the Board."</p>
+      </div>
+      <div class="polaroid reveal" style="--r:3deg">
+        <div class="img" data-sticker="FOUNTAIN CROOKED" style="background-image:url('assets/arial2.jpg')"></div>
+        <p>"Note the cul-de-sac. Note the cars parked on the street overnight. Note my 9-page letter about it."</p>
+      </div>
+      <div class="polaroid reveal" style="--r:-2deg">
+        <div class="img" data-sticker="PALM TILTED" style="background-image:url('assets/pool2.jpeg')"></div>
+        <p>"That palm tree is leaning 3 degrees left. I've measured. Nobody listens. I am a palm tree prophet."</p>
+      </div>
+      <div class="polaroid reveal" style="--r:1.5deg">
+        <div class="img" data-sticker="TOO TEAL" style="background-image:url('assets/main.jpg')"></div>
+        <p>"The clubhouse is a shade of teal I did NOT vote for. I didn't attend the vote, but still."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GATES ============ -->
+<section id="gates">
+  <div class="wrap">
+    <h2 class="section-title reveal" style="color:var(--sun)">🚧 Live Gate Status Center 🚧</h2>
+    <p class="section-sub reveal">State-of-the-art security, installed by the lowest bidder in 2019.</p>
+    <div class="gate-grid">
+      <div class="gate-scene reveal">
+        <img class="gate-sign" src="assets/sign.jpeg" alt="Entrada entrance sign">
+        <div class="gate-post l"></div><div class="gate-post r"></div>
+        <div class="gate-arm" id="gateArm"></div>
+        <div class="car" id="car">🚗</div>
+        <div class="honk-bubble" id="honk">HONK!!</div>
+      </div>
+      <div class="reveal">
+        <div class="gate-status" id="gateStatus">STATUS: BROKEN (PROBABLY)</div>
+        <button class="btn" id="gateBtn">🔑 Try To Enter</button>
+        <div class="counter-row">
+          <div class="counter"><b id="attempts">0</b>Entry attempts</div>
+          <div class="counter"><b id="success">0</b>Successful entries</div>
+          <div class="counter"><b>0</b>Days since last gate failure</div>
+        </div>
+        <p style="margin-top:18px;font-size:15px;opacity:.85">
+          Gate repair estimate: $48,000. Gate repair ETA: "soon." Gate repair history: "soon" since 2021.
+          A temporary orange cone has been promoted to Chief of Security.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERNET ============ -->
+<section id="internet">
+  <div class="wrap">
+    <h2 class="section-title reveal">📶 Entrada Bulk Internet™</h2>
+    <p class="section-sub reveal">Included in your dues whether you like it or not. (You won't.)</p>
+    <div class="speedtest reveal">
+      <h3>ENTRADA-NET OFFICIAL SPEED TEST</h3>
+      <div class="gauge">
+        <div class="gauge-bg"></div><div class="gauge-cover"></div>
+        <div class="needle" id="needle"></div>
+      </div>
+      <div class="speed-readout"><span id="speed">0.0</span> <small>Mbps (advertised: 1,000)</small></div>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      <div class="log" id="log">&gt; Ready to disappoint you. Click below.</div>
+      <div style="text-align:center;margin-top:14px"><button class="btn" id="speedBtn">▶ Run Speed Test</button></div>
+    </div>
+
+    <div class="plans">
+      <div class="plan reveal">
+        <h4>"BASIC"</h4>
+        <div class="price">$0*</div>
+        <ul>
+          <li>*Bundled into your dues forever</li>
+          <li>Loads emails by Thursday</li>
+          <li>Drops Zoom calls precisely when you're talking</li>
+        </ul>
+      </div>
+      <div class="plan reveal">
+        <h4>"STREAMER"</h4>
+        <div class="price">Same $</div>
+        <ul>
+          <li>4K content in glorious 144p</li>
+          <li>Buffering wheel available in 3 colors</li>
+          <li>Outage every time the Dolphins score</li>
+        </ul>
+      </div>
+      <div class="plan reveal">
+        <h4>"CUSTOMER SERVICE"</h4>
+        <div class="price">∞ min</div>
+        <ul>
+          <li>Average hold time: a fiscal year</li>
+          <li>Hold music: one 8-second loop</li>
+          <li>"Have you tried unplugging the whole neighborhood?"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOARD ============ -->
+<section id="board">
+  <div class="wrap">
+    <h2 class="section-title wavy reveal">Meet Your Board of Directors</h2>
+    <p class="section-sub reveal">Five unpaid volunteers bravely absorbing the rage of 721 households.</p>
+    <div class="board-grid">
+      <div class="member reveal" style="--tilt:-2deg">
+        <div class="avatar" style="background:var(--sun)">👑</div>
+        <h3>The President</h3>
+        <div class="role">Chief Gavel Officer</div>
+        <div class="stars">★☆☆☆☆</div>
+        <div class="approval">Approval rating: 4%</div>
+        <div class="meter"><div data-w="4"></div></div>
+        <blockquote>"Says 'we're looking into it' so often I think it's a medical condition."<cite>— Resident, Phase 1</cite></blockquote>
+        <blockquote>"Ran on a platform of 'fixing the gate.' The gate has since unionized."<cite>— Resident, Lot 88</cite></blockquote>
+      </div>
+      <div class="member reveal" style="--tilt:2deg">
+        <div class="avatar" style="background:var(--lime)">🧾</div>
+        <h3>The Vice President</h3>
+        <div class="role">Assistant to the Gavel</div>
+        <div class="stars">★☆☆☆☆</div>
+        <div class="approval">Approval rating: 7%</div>
+        <div class="meter"><div data-w="7"></div></div>
+        <blockquote>"I've never heard them speak. I'm not convinced they exist. Possibly a cardboard cutout."<cite>— Resident, Lot 501</cite></blockquote>
+        <blockquote>"Motioned to table my motion to table the motion. Classic."<cite>— Resident, Lot 19</cite></blockquote>
+      </div>
+      <div class="member reveal" style="--tilt:-1deg">
+        <div class="avatar" style="background:var(--teal)">💰</div>
+        <h3>The Treasurer</h3>
+        <div class="role">Keeper of the Spreadsheet</div>
+        <div class="stars">★★☆☆☆</div>
+        <div class="approval">Approval rating: 11%</div>
+        <div class="meter"><div data-w="11"></div></div>
+        <blockquote>"Explained the reserve study for 45 minutes. I now know less about money than when I walked in."<cite>— Resident, Lot 640</cite></blockquote>
+        <blockquote>"Gave them 2 stars because the budget had nice colors. Dues still went up though."<cite>— Resident, Lot 312</cite></blockquote>
+      </div>
+      <div class="member reveal" style="--tilt:3deg">
+        <div class="avatar" style="background:var(--flamingo)">📝</div>
+        <h3>The Secretary</h3>
+        <div class="role">Minister of Minutes</div>
+        <div class="stars">★☆☆☆☆</div>
+        <div class="approval">Approval rating: 6%</div>
+        <div class="meter"><div data-w="6"></div></div>
+        <blockquote>"The minutes said I 'raised a concern.' I SCREAMED a concern. Get it right."<cite>— Resident, Lot 207</cite></blockquote>
+        <blockquote>"Meeting minutes posted 3 months late, which is actually faster than the gate repair."<cite>— Resident, Lot 555</cite></blockquote>
+      </div>
+      <div class="member reveal" style="--tilt:-3deg">
+        <div class="avatar" style="background:var(--orange)">🪑</div>
+        <h3>The Director at Large</h3>
+        <div class="role">Professional Seat-Filler</div>
+        <div class="stars">☆☆☆☆☆</div>
+        <div class="approval">Approval rating: 2%</div>
+        <div class="meter"><div data-w="2"></div></div>
+        <blockquote>"'At large' is right. Nobody can find them. Last seen near the dog park in March."<cite>— Resident, Lot 701</cite></blockquote>
+        <blockquote>"Voted yes on everything. Including the motion to vote no. Respect, honestly."<cite>— Resident, Lot 44</cite></blockquote>
+      </div>
+    </div>
+    <p class="fine">Board portraits are emoji because real photos kept getting "Reply All"-ed with red circles drawn on them.</p>
+  </div>
+</section>
+
+<!-- ============ COMPLAINT WALL ============ -->
+<section id="complaints">
+  <div class="wrap">
+    <h2 class="section-title reveal">📌 The Official Complaint Wall</h2>
+    <p class="section-sub reveal">Curated from the community Facebook group. Lightly edited for capital letters.</p>
+    <div class="wall" id="wall"></div>
+  </div>
+</section>
+
+<!-- ============ LAKES ============ -->
+<section id="lakes" style="position:relative">
+  <div class="wrap">
+    <h2 class="section-title reveal" style="color:#fff">🌊 Our 10 Gorgeous Lakes 🌊</h2>
+    <p class="section-sub reveal">Each one lovingly complained about by name.</p>
+    <div class="lake-list">
+      <div class="lake reveal"><b>Lake 1</b><span>"Fountain too loud."</span></div>
+      <div class="lake reveal"><b>Lake 2</b><span>"Fountain too quiet."</span></div>
+      <div class="lake reveal"><b>Lake 3</b><span>"Ducks are unvetted."</span></div>
+      <div class="lake reveal"><b>Lake 4</b><span>"Water looks… wet-ish?"</span></div>
+      <div class="lake reveal"><b>Lake 5</b><span>"A heron stared at me."</span></div>
+      <div class="lake reveal"><b>Lake 6</b><span>"Not as nice as Lake 5."</span></div>
+      <div class="lake reveal"><b>Lake 7</b><span>"Gator is running for Board. Has my vote."</span></div>
+      <div class="lake reveal"><b>Lake 8</b><span>"Reflects the sun INTO my lanai."</span></div>
+      <div class="lake reveal"><b>Lake 9</b><span>"Someone fished. Was there a permit??"</span></div>
+      <div class="lake reveal"><b>Lake 10</b><span>"Too far from my house to complain about properly."</span></div>
+    </div>
+  </div>
+  <div class="gator">🐊</div>
+</section>
+
+<!-- ============ GENERATOR ============ -->
+<section id="generator">
+  <div class="wrap">
+    <h2 class="section-title reveal" style="color:#fff">😡 Instant Grievance Generator™</h2>
+    <p class="section-sub reveal" style="color:#fff">Too busy to think of something to be mad about? We'll do it for you.</p>
+    <div class="gen-box reveal">
+      <div class="gen-out" id="genOut">Click the button to generate today's outrage.</div>
+      <button class="btn" id="genBtn">🤬 GENERATE COMPLAINT</button>
+      <div class="filed">Complaints filed this session: <span id="filedCount">0</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2>THE VILLAGE AT ENTRADA</h2>
+  <p>🌴 721 Homes · 10 Lakes · 1 Giant Pool · 1 Fitness Center · Protected Preserves · 0 Happy People 🌴</p>
+  <p>Office hours: Whenever the gate lets staff in.</p>
+  <p class="disclaimer">
+    This is a parody website made purely for comedic purposes. It is not affiliated with, endorsed by, or operated by
+    the Village at Entrada HOA, its Board, its management company, or any internet provider. All "residents," quotes,
+    ratings, and lot numbers are fictional jokes. No actual board members, neighbors, or alligators were harmed.
+  </p>
+</footer>
+
+<div class="violation" id="violation">
+  <h4>⚠️ VIOLATION NOTICE</h4>
+  <p id="violationText"></p>
+  <button id="violationClose">I'll Appeal</button>
+</div>
+
+<script>
+/* ---------- Floating grumpy emojis ---------- */
+const grumpSet = ['😤','😡','🤬','😠','🙄','😒','📋','🚧','📶','🦩','🐊'];
+const grumps = document.getElementById('grumps');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function spawnGrump(){
+  const g = document.createElement('div');
+  g.className = 'grump';
+  g.textContent = grumpSet[Math.floor(Math.random()*grumpSet.length)];
+  g.style.left = Math.random()*100 + 'vw';
+  g.style.fontSize = (18 + Math.random()*26) + 'px';
+  g.style.animationDuration = (8 + Math.random()*10) + 's';
+  grumps.appendChild(g);
+  setTimeout(()=>g.remove(), 19000);
+}
+if(!reduced) setInterval(spawnGrump, 900);
+
+/* ---------- Scroll reveal + counters + meters ---------- */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    e.target.classList.add('show');
+    e.target.querySelectorAll('[data-count]').forEach(countUp);
+    e.target.querySelectorAll('.meter div').forEach(m=>m.style.width = m.dataset.w + '%');
+    io.unobserve(e.target);
+  });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+function countUp(el){
+  const target = +el.dataset.count; let n = 0;
+  const step = Math.max(1, Math.ceil(target/60));
+  const t = setInterval(()=>{
+    n = Math.min(target, n+step); el.textContent = n;
+    if(n>=target) clearInterval(t);
+  }, 25);
+}
+
+/* ---------- Complaint wall ---------- */
+const complaints = [
+  ['Gates','The gate opened on the first try today. I panicked and called 911. Felt like a glitch in the Matrix.','Lot 118'],
+  ['Gates','I have spent more time staring at that gate arm than at my own grandchildren.','Lot 372'],
+  ['Gates','Visitor gate has two modes: "closed forever" and "welcome, literally everyone in Lee County."','Lot 600'],
+  ['Gates','My Amazon driver now just yeets packages over the gate. Honestly, more reliable.','Lot 27'],
+  ['Gates','Replaced the gate clicker battery 6 times. Turns out the battery was never the problem. The gate is the problem. The gate is always the problem.','Lot 450'],
+  ['Internet','Bulk internet so slow I started mailing my emails.','Lot 233'],
+  ['Internet','Called support. They put me on hold, then the hold music buffered.','Lot 689'],
+  ['Internet','Speed test said "lol." Just "lol." That was the result.','Lot 91'],
+  ['Internet','The WiFi goes out every day at 7 PM, which I assume is when the hamster takes its dinner break.','Lot 517'],
+  ['Internet','I pay for gigabit through my dues and receive what I can only describe as a strong suggestion of internet.','Lot 305'],
+  ['Board','Asked the Board a simple yes/no question. Got a 3-page memo and a reserve study.','Lot 144'],
+  ['Board','Board meeting lasted 4 hours. 3 hours 50 minutes were about mulch.','Lot 266'],
+  ['Board','They said "open forum" and then gave me 3 minutes. I had 40 minutes of material.','Lot 703'],
+  ['Board','The Board approved new landscaping. I didn\'t approve the Board. Checkmate.','Lot 58'],
+  ['Board','I\'m not saying the Board is out of touch, but they put the meeting on the Fitness Center TV and nobody noticed.','Lot 420'],
+  ['Pool','Pool is too cold in January. Too hot in July. Too medium in April. Unacceptable year-round.','Lot 611'],
+  ['Pool','A child splashed. In the pool. I demand an emergency session.','Lot 12'],
+  ['Fitness','Gym has 3 treadmills and 4 people who want them at 7:00 AM sharp. War is coming.','Lot 389'],
+  ['Preserve','Saw a bobcat in the preserve. It looked more satisfied with the HOA than I am.','Lot 540'],
+  ['General','My neighbor\'s trash can was visible from the street for 11 minutes. I timed it. I have photos. I have a binder.','Lot 199'],
+  ['General','Moved to Florida for peace and quiet. Instead, I joined 4 committees out of spite.','Lot 476'],
+  ['General','Dues went up $12. That\'s a whole Publix sub, people. A WHOLE SUB.','Lot 333'],
+];
+const colors = ['#fff176','#ffab91','#80deea','#f48fb1','#c5e1a5','#ce93d8','#ffe082'];
+const wall = document.getElementById('wall');
+complaints.sort(()=>Math.random()-.5).slice(0,12).forEach((c,i)=>{
+  const n = document.createElement('div');
+  n.className = 'note reveal';
+  n.style.background = colors[i % colors.length];
+  n.style.setProperty('--r', (Math.random()*8-4).toFixed(1)+'deg');
+  n.innerHTML = `<span class="tag">${c[0]}</span><div>"${c[1]}"</div><span class="who">— Anonymous Resident, ${c[2]} ⭐☆☆☆☆</span>`;
+  wall.appendChild(n); io.observe(n);
+});
+
+/* ---------- Gate simulator ---------- */
+const arm = document.getElementById('gateArm'), car = document.getElementById('car'),
+      honk = document.getElementById('honk'), statusEl = document.getElementById('gateStatus'),
+      gateBtn = document.getElementById('gateBtn');
+let attempts = 0, success = 0, busy = false;
+const gateOutcomes = [
+  {cls:'broken', msg:'STATUS: ARM DETACHED 💥', honk:true},
+  {cls:'flail',  msg:'STATUS: POSSESSED 👻', honk:true},
+  {cls:'',       msg:'STATUS: "PROCESSING…" (since 2022)', honk:true},
+  {cls:'stuckOpen', msg:'STATUS: STUCK OPEN — WELCOME, EVERYONE 🎉', honk:false},
+  {cls:'',       msg:'STATUS: CLICKER NOT RECOGNIZED. WHO ARE YOU?', honk:true},
+];
+gateBtn.addEventListener('click',()=>{
+  if(busy) return; busy = true;
+  attempts++; document.getElementById('attempts').textContent = attempts;
+  arm.className = 'gate-arm'; car.className = 'car'; honk.classList.remove('on');
+  statusEl.className = 'gate-status'; statusEl.textContent = 'STATUS: THINKING… 🤔';
+  setTimeout(()=>{
+    // 1 in 12 chance of actually working
+    if(Math.random() < 1/12){
+      arm.classList.add('open'); statusEl.classList.add('ok');
+      statusEl.textContent = 'STATUS: IT WORKED?!? ALERT THE BOARD!';
+      setTimeout(()=>car.classList.add('go'),700);
+      success++; document.getElementById('success').textContent = success;
+    } else {
+      const o = gateOutcomes[Math.floor(Math.random()*gateOutcomes.length)];
+      if(o.cls === 'stuckOpen'){ arm.classList.add('open'); setTimeout(()=>car.classList.add('go'),700); }
+      else if(o.cls) arm.classList.add(o.cls);
+      if(o.honk){ car.classList.add('stuck'); setTimeout(()=>honk.classList.add('on'),400); }
+      statusEl.textContent = o.msg;
+    }
+    setTimeout(()=>{busy=false},1800);
+  },900);
+});
+
+/* ---------- Speed test ---------- */
+const speedBtn = document.getElementById('speedBtn'), log = document.getElementById('log'),
+      needle = document.getElementById('needle'), speedEl = document.getElementById('speed'),
+      fill = document.getElementById('barFill');
+const steps = [
+  [8,  '> Locating server… found one in a closet behind the clubhouse.', 2.1],
+  [19, '> Testing download speed…', 0.4],
+  [24, '> Hmm. Someone in Phase 3 started streaming. Please hold.', 0.02],
+  [31, '> Rebooting the neighborhood router (it is a Linksys from 2009).', 0],
+  [33, '> Router has gone to lunch.', 0],
+  [37, '> Opening a support ticket… estimated response: Q3 2029.', 0.7],
+  [37, '> Progress bar has also lost hope.', 0.1],
+  [99, '> TEST COMPLETE. Congratulations! Your speed qualifies as "technically internet."', 3.7],
+];
+speedBtn.addEventListener('click',()=>{
+  speedBtn.disabled = true; log.textContent = ''; fill.style.width = '0';
+  let i = 0;
+  (function next(){
+    if(i >= steps.length){ speedBtn.disabled = false; speedBtn.textContent = '↻ Try Again (Why?)'; return; }
+    const [pct, msg, spd] = steps[i++];
+    fill.style.width = pct + '%';
+    log.textContent += msg + '\n';
+    speedEl.textContent = spd.toFixed(1);
+    needle.style.transform = `rotate(${-90 + Math.min(spd/1000*180*40, 30) + (spd>0?Math.random()*6:0)}deg)`;
+    setTimeout(next, 1100 + Math.random()*700);
+  })();
+});
+
+/* ---------- Grievance generator ---------- */
+const who  = ['My neighbor','The Board','The gate','The bulk internet','A rogue golf cart','The pool attendant','The landscaping crew','A suspiciously confident duck','The fitness center AC','Lot 233','An unauthorized garden gnome','The Director at Large'];
+const did  = ['looked at me funny','was 4 minutes late','broke down again','buffered for 45 minutes','violated Section 7.3(b)','parked slightly crooked','existed too loudly','used the wrong shade of beige','left a pool chair 2 inches out of alignment','refused to answer my 19th email','blocked my view of Lake 4','approved something without asking me personally'];
+const when = ['during my afternoon nap.','on a holiday weekend!!!','while I was filming it.','RIGHT in front of the preserve.','again. AGAIN.','and I will be bringing this up at the next meeting.','and nobody seems to care except me.','and I want it in the minutes.','which is frankly un-Floridian.','and I have already started a petition.'];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+let filed = 0;
+const genOut = document.getElementById('genOut');
+document.getElementById('genBtn').addEventListener('click',()=>{
+  genOut.classList.remove('pop'); void genOut.offsetWidth;
+  genOut.textContent = `"${pick(who)} ${pick(did)} ${pick(when)}"`;
+  genOut.classList.add('pop');
+  document.getElementById('filedCount').textContent = ++filed;
+});
+
+/* ---------- Random violation popup ---------- */
+const violations = [
+  'Your mouse cursor is a non-approved color. Please submit an ARC application within 30 days.',
+  'You have been scrolling for over 60 seconds. Excessive scrolling is prohibited under Rule 14.2.',
+  'Our records show your browser tab is not facing the lake. Fine: $25.',
+  'You smiled while viewing the pool photo. Smiling is reserved for Board-approved events.',
+  'Your visit has been logged by the gate. The gate is broken, so it logged you as a raccoon.',
+];
+const vio = document.getElementById('violation');
+function showViolation(){
+  document.getElementById('violationText').textContent = pick(violations);
+  vio.classList.add('on');
+}
+document.getElementById('violationClose').addEventListener('click',()=>{
+  vio.classList.remove('on');
+  setTimeout(showViolation, 45000 + Math.random()*30000);
+});
+setTimeout(showViolation, 15000);
+</script>
+</body>
+</html>
