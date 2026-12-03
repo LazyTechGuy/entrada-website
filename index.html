@@ -47,9 +47,16 @@
     background:var(--red);color:#fff;white-space:nowrap;overflow:hidden;
     font-family:'Bungee';font-size:15px;padding:8px 0;
   }
-  .ticker-track{display:inline-block;animation:scroll 60s linear infinite;padding-left:100%}
-  .ticker-track span{margin-right:60px}
-  @keyframes scroll{to{transform:translateX(-100%)}}
+  /* Two identical copies of the headlines sit side by side; sliding exactly one copy's
+     width (-50%) and looping makes the scroll seamless with no blank gap or jump. */
+  .ticker-track{
+    display:flex;width:max-content;
+    animation:scroll var(--ticker-dur,60s) linear infinite;
+    will-change:transform;backface-visibility:hidden;
+  }
+  .ticker-track span{flex:none;padding-right:60px}
+  .ticker-inner:hover .ticker-track{animation-play-state:paused}
+  @keyframes scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
   /* ---------- Nav ---------- */
   nav{
@@ -363,6 +370,7 @@
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .reveal{opacity:1;transform:none}
+    .ticker-inner{overflow-x:auto}
   }
 </style>
 </head>
@@ -695,6 +703,24 @@ function spawnGrump(){
   setTimeout(()=>g.remove(), 19000);
 }
 if(!reduced) setInterval(spawnGrump, 900);
+
+/* ---------- Ticker: seamless loop at a steady speed ---------- */
+const tickerTrack = document.querySelector('.ticker-track');
+if(!reduced){
+  [...tickerTrack.children].forEach(el=>{
+    const copy = el.cloneNode(true);
+    copy.setAttribute('aria-hidden','true');
+    tickerTrack.appendChild(copy);
+  });
+}
+function setTickerSpeed(){
+  const PX_PER_SEC = 80; // same reading speed on every screen size
+  tickerTrack.style.setProperty('--ticker-dur', (tickerTrack.scrollWidth/2/PX_PER_SEC) + 's');
+}
+// Measure after the Bungee font loads, so the width (and the loop point) is final.
+document.fonts.ready.then(setTickerSpeed);
+let tickerResize;
+addEventListener('resize', ()=>{ clearTimeout(tickerResize); tickerResize = setTimeout(setTickerSpeed, 200); });
 
 /* ---------- Scroll reveal + counters + meters ---------- */
 const io = new IntersectionObserver(entries=>{
