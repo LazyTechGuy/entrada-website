@@ -112,14 +112,6 @@
   .badge:nth-child(3){background:var(--flamingo);color:#fff;animation-delay:.6s}
   @keyframes bob{50%{transform:translateY(-10px)}}
 
-  .stamp{
-    position:absolute;z-index:3;right:5%;top:12%;
-    font-family:'Bungee';color:var(--red);border:6px solid var(--red);
-    padding:10px 18px;font-size:clamp(16px,2.4vw,28px);transform:rotate(18deg);
-    background:rgba(255,255,255,.85);border-radius:8px;
-    animation:stampIn 1s 1s cubic-bezier(.2,2,.4,1) both;
-  }
-  @keyframes stampIn{from{transform:rotate(18deg) scale(4);opacity:0}to{transform:rotate(18deg) scale(1);opacity:1}}
 
   /* ---------- Sections ---------- */
   section{position:relative;z-index:2;padding:80px 20px}
@@ -400,7 +392,6 @@
 </nav>
 
 <header class="hero">
-  <div class="stamp">UNDER REVIEW</div>
   <div class="hero-content">
     <div class="welcome">Welcome to the</div>
     <h1>VILLAGE AT<br>ENTRADA</h1>
